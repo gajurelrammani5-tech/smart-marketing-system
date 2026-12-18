@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b65">
+<title>Smart Marketing Management</title>
+<style>
+:root{--navy:#123b65;--blue:#1769aa;--bg:#f3f6fa;--ink:#172334;--muted:#68778a;--line:#dce4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#123b65,#1976b9);color:white;padding:18px 16px 16px}
+header h1{font-size:20px;margin:0 0 5px}header p{margin:0;color:#dcecff;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:9px 13px;color:var(--ink)}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{max-width:900px;margin:auto;padding:15px}.panel{display:none}.panel.active{display:block}
+h2{font-size:19px;margin:5px 0 14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.formbox{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
+.card small{color:var(--muted)}.number{font-size:25px;font-weight:750;color:var(--navy);margin-top:5px}
+label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+button.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:650;margin-top:12px}
+button.secondary{background:#edf3f9;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+button.danger{background:#fff0f0;color:#a21c1c;border:1px solid #f1cccc;border-radius:8px;padding:8px 11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}th{background:#edf3f9}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.item{background:white;border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0}
+.item strong{display:block}.item small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<header><h1>Smart Marketing Management</h1><p>Marketing activity • Dealer & Outlet records • Sales reports</p></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="outlets">Outlets</button><button data-tab="dealers">Dealers</button><button data-tab="sales">Sales Entry</button><button data-tab="activities">Activities</button><button data-tab="reports">Reports</button><button data-tab="backup">Backup</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><small>Total Outlets</small><div class="number" id="outletCount">0</div></div>
+<div class="card"><small>Total Dealers</small><div class="number" id="dealerCount">0</div></div>
+<div class="card"><small>Sales Records</small><div class="number" id="salesCount">0</div></div>
+<div class="card"><small>Activities</small><div class="number" id="activityCount">0</div></div>
+</div>
+<div class="card"><strong>Working Area</strong><p>Dhading • Nuwakot • Rasuwa</p><p class="hint">सुरुमा आफ्नो Dealer र Outlet विवरण थप्नुहोस्। डेटा यही ब्राउजरमा सुरक्षित हुन्छ। नियमित Backup डाउनलोड गर्नुहोस्।</p></div>
+<div class="card"><strong>Outlet Category</strong><p id="categorySummary">A: 0 &nbsp; B: 0 &nbsp; C: 0 &nbsp; D: 0</p></div>
+</section>
+<section id="outlets" class="panel">
+<h2>Outlet Management</h2>
+<div class="formbox">
+<div class="two"><div><label>Outlet Name *</label><input id="oName" placeholder="Outlet name"></div><div><label>District</label><select id="oDistrict"><option>Dhading</option><option>Nuwakot</option><option>Rasuwa</option></select></div></div>
+<div class="two"><div><label>Category</label><select id="oCategory"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div><label>Outlet Type</label><select id="oType"><option>Wholesale</option><option>Retail</option><option>A Class Hotel</option><option>B Class Hotel</option><option>Other</option></select></div></div>
+<label>Dealer</label><input id="oDealer" placeholder="Dealer / distributor name">
+<label>Address / Contact</label><input id="oContact" placeholder="Location or phone">
+<button class="primary" onclick="addOutlet()">Save Outlet</button>
+</div><div id="outletList"></div>
+</section>
+<section id="dealers" class="panel">
+<h2>Dealer Management</h2>
+<div class="formbox">
+<label>Dealer Name *</label><input id="dName" placeholder="Dealer name">
+<div class="two"><div><label>District</label><select id="dDistrict"><option>Dhading</option><option>Nuwakot</option><option>Rasuwa</option></select></div><div><label>Dealer Category</label><select id="dCategory"><option>Primary</option><option>Secondary</option></select></div></div>
+<label>Contact / Address</label><input id="dContact" placeholder="Contact details">
+<button class="primary" onclick="addDealer()">Save Dealer</button>
+</div><div id="dealerList"></div>
+</section>
+<section id="sales" class="panel">
+<h2>Brand-wise Sales Entry</h2><div class="formbox">
+<label>Date</label><input id="sDate" type="date">
+<div class="two"><div><label>District</label><select id="sDistrict"><option>Dhading</option><option>Nuwakot</option><option>Rasuwa</option></select></div><div><label>Dealer / Outlet</label><input id="sCustomer" placeholder="Name"></div></div>
+<label>Brand</label><select id="sBrand"><option>Khukri XXX Rum</option><option>Khukri Spice Rum</option><option>Nude Superior Vodka</option><option>Karda Rum</option><option>Aristocrat Whisky</option></select>
+<div class="two"><div><label>Size</label><select id="sSize"><option>750 ml</option><option>375 ml</option><option>180 ml</option></select></div><div><label>Cases / Quantity</label><input id="sQty" type="number" min="0" step="0.01" placeholder="0"></div></div>
+<button class="primary" onclick="addSale()">Save Sales Record</button>
+</div><div id="salesList"></div>
+</section>
+<section id="activities" class="panel">
+<h2>Marketing Activities</h2><div class="formbox">
+<label>Date</label><input id="aDate" type="date">
+<div class="two"><div><label>District</label><select id="aDistrict"><option>Dhading</option><option>Nuwakot</option><option>Rasuwa</option></select></div><div><label>Dealer / Outlet</label><input id="aPlace" placeholder="Visited place"></div></div>
+<label>Activity</label><select id="aType"><option>Dealer Visit</option><option>Market Inspection</option><option>Order Collection</option><option>Stock Monitoring</option><option>Display / Branding Check</option><option>New Outlet Development</option><option>Competitor Tracking</option><option>Collection Follow-up</option><option>Claim Follow-up</option><option>Other</option></select>
+<label>Remarks / Next Action</label><textarea id="aRemarks" rows="3" placeholder="Activity details"></textarea>
+<button class="primary" onclick="addActivity()">Save Activity</button>
+</div><div id="activityList"></div>
+</section>
+<section id="reports" class="panel">
+<h2>Reports</h2><div class="formbox"><label>Report Period</label><select id="period" onchange="renderReports()"><option value="week">Weekly</option><option value="month">Monthly</option><option value="half">Half-yearly</option><option value="year">Yearly</option><option value="all">All time</option></select></div>
+<div class="card"><strong>Sales by Brand / Size</strong><div id="reportSales"></div></div>
+<div class="card"><strong>Sales Records</strong><div id="reportRows"></div></div>
+</section>
+<section id="backup" class="panel">
+<h2>Data Backup & Restore</h2><div class="card"><strong>Download Backup</strong><p class="hint">आफ्नो डेटा JSON फाइलमा डाउनलोड गरेर सुरक्षित राख्नुहोस्।</p><button class="primary" onclick="backup()">Download Backup</button></div>
+<div class="card"><strong>Restore Backup</strong><label>Select backup JSON file</label><input id="restoreFile" type="file" accept=".json,application/json"><button class="primary" onclick="restore()">Restore Data</button><p class="hint">Restore गर्दा हालको डेटा बदलिन्छ। आवश्यक भए पहिले Backup डाउनलोड गर्नुहोस्।</p></div>
+<div class="card"><strong>Important</strong><p class="hint">यो प्रारम्भिक संस्करण हो। डेटा हाल प्रयोग भइरहेको मोबाइल/ब्राउजरमै रहन्छ; अर्को मोबाइलमा आफैँ sync हुँदैन. Admin login, cloud sync, user permissions र online database дараे चरणमा जडान गर्नुपर्छ।</p></div>
+</section>
+</main><footer>Smart Marketing Management • Version 1.0</footer>
+<script>
+const KEY='smartMarketingDataV1';
+let db={outlets:[],dealers:[],sales:[],activities:[]};
+try{db={...db,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+$('sDate').value=today();$('aDate').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addOutlet(){let name=$('oName').value.trim();if(!name)return alert('Outlet name राख्नुहोस्');db.outlets.push({id:Date.now(),name,district:$('oDistrict').value,category:$('oCategory').value,type:$('oType').value,dealer:$('oDealer').value,contact:$('oContact').value});$('oName').value='';$('oDealer').value='';$('oContact').value='';save()}
+function addDealer(){let name=$('dName').value.trim();if(!name)return alert('Dealer name राख्नुहोस्');db.dealers.push({id:Date.now(),name,district:$('dDistrict').value,category:$('dCategory').value,contact:$('dContact').value});$('dName').value='';$('dContact').value='';save()}
+function addSale(){let qty=Number($('sQty').value);if(!qty||qty<0)return alert('सही quantity राख्नुहोस्');db.sales.push({id:Date.now(),date:$('sDate').value||today(),district:$('sDistrict').value,customer:$('sCustomer').value,brand:$('sBrand').value,size:$('sSize').value,qty});$('sQty').value='';save()}
+function addActivity(){db.activities.push({id:Date.now(),date:$('aDate').value||today(),district:$('aDistrict').value,place:$('aPlace').value,type:$('aType').value,remarks:$('aRemarks').value});$('aPlace').value='';$('aRemarks').value='';save()}
+function del(type,id){if(confirm('यो रेकर्ड हटाउने?')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function listItems(arr,type,detail){$(type==='outlets'?'outletList':type==='dealers'?'dealerList':type==='sales'?'salesList':'activityList').innerHTML=arr.slice().reverse().map(x=>`<div class="item"><strong>${esc(x.name||x.customer||x.place||x.brand+' • '+x.size)}</strong><small>${esc(detail(x))}</small><div class="actions"><button class="danger" onclick="del('${type}',${x.id})">Delete</button></div></div>`).join('')||'<p class="hint">अहिलेसम्म कुनै रेकर्ड छैन।</p>'}
+function inPeriod(date,p){let d=new Date(date+'T00:00:00'),n=new Date();if(p==='all')return true;if(p==='week'){let start=new Date();start.setDate(n.getDate()-6);start.setHours(0,0,0,0);return d>=start&&d<=n}if(p==='month')return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();if(p==='half')return d.getFullYear()===n.getFullYear()&&Math.floor(d.getMonth()/6)===Math.floor(n.getMonth()/6);return d.getFullYear()===n.getFullYear()}
+function renderReports(){let p=$('period').value,rows=db.sales.filter(x=>inPeriod(x.date,p)),map={};rows.forEach(x=>{let k=x.brand+' — '+x.size;map[k]=(map[k]||0)+x.qty});$('reportSales').innerHTML=Object.keys(map).length?Object.entries(map).map(([k,v])=>`<div class="item">${esc(k)}: <b>${v}</b></div>`).join(''):'<p class="hint">यस अवधिमा बिक्री रेकर्ड छैन।</p>';$('reportRows').innerHTML=rows.length?`<div class="tablewrap"><table><tr><th>Date</th><th>Brand</th><th>Size</th><th>Qty</th></tr>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.brand)}</td><td>${esc(x.size)}</td><td>${x.qty}</td></tr>`).join('')}</table></div>`:'<p class="hint">No records</p>'}
+function renderAll(){$('outletCount').textContent=db.outlets.length;$('dealerCount').textContent=db.dealers.length;$('salesCount').textContent=db.sales.length;$('activityCount').textContent=db.activities.length;let c={A:0,B:0,C:0,D:0};db.outlets.forEach(x=>c[x.category]++);$('categorySummary').textContent=`A: ${c.A}  B: ${c.B}  C: ${c.C}  D: ${c.D}`;listItems(db.outlets,'outlets',x=>`${x.district} • ${x.category} • ${x.type} • ${x.dealer||'No dealer'}`);listItems(db.dealers,'dealers',x=>`${x.district} • ${x.category} • ${x.contact||''}`);listItems(db.sales,'sales',x=>`${x.date} • ${x.district} • ${x.size} • Qty ${x.qty}`);listItems(db.activities,'activities',x=>`${x.date} • ${x.district} • ${x.type} • ${x.remarks||''}`);renderReports()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='reports')renderReports()}));
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smart-marketing-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=$('restoreFile').files[0];if(!f)return alert('Backup file छान्नुहोस्');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.outlets||!x.dealers||!x.sales||!x.activities)throw Error();if(!confirm('हालको डेटा बदल्ने?'))return;db=x;save();alert('Backup restored')}catch(e){alert('Invalid backup file')}};r.readAsText(f)}
+renderAll();
+</script>
+</body></html>
